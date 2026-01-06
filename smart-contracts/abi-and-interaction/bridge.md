@@ -54,7 +54,7 @@ const args = [
 // Call quote/bridgeTokens with args
 ```
 
-After successfull `bridgeTokens` call, event `TokensBridged` will be issued to simplify off-chain tracking of the transactions.
+After a successful `bridgeTokens` call, the `TokensBridged` event will be emitted to simplify off-chain tracking of transactions.
 
 ```solidity
 event TokensBridged(
@@ -69,10 +69,10 @@ event TokensBridged(
 ```
 
 {% hint style="warning" %}
-Fields amount and fee in `TokensBridged` event are normalized to 18 decimals in order to support tokens with different amount of decimals on different chains. Keep in mind that to convert it to original token amount - you need to multiply it to 10^tokenDecimals and divide it by 10^18.
+The amount and fee fields in the `TokensBridged` event are normalized to 18 decimals in order to support tokens with different numbers of decimals on different chains. Keep in mind that to convert to the original token amount, you need to multiply by 10^tokenDecimals and divide by 10^18.
 {% endhint %}
 
-After message is processed, event `TokensReleased` event will be issued on destination chain by respective adapter smart-contract.\
+After the message is processed, the `TokensReleased` event will be emitted on the destination chain by the respective adapter smart contract.\
 
 
 ```solidity

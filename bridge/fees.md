@@ -1,8 +1,8 @@
 # Fees
 
-EtaBridge fee is **0.3%**, which is taken in source coin. Which means when user is sending 100 USDC from chain A to chain B - he will receive 99.7 USDC on chain B.
+EtaBridge fee is **0.3%**, which is taken from the source coin. This means when a user sends 100 USDC from chain A to chain B, they will receive 99.7 USDC on chain B.
 
-Network fees are including:
+Network fees include:
 
 1. Estimated gas cost for sending transaction on source chain
 2. LayerZero Validators and Executor fees (details: [https://docs.layerzero.network/v2/developers/evm/technical-reference/tx-pricing](https://docs.layerzero.network/v2/developers/evm/technical-reference/tx-pricing)).

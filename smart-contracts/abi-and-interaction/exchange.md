@@ -1,12 +1,12 @@
 # Exchange
 
-Exchange contract is factory that processing user swap with particular exchange adapter. In general exchange call looks like:
+The Exchange contract is a factory that processes user swaps with a particular exchange adapter. In general, an exchange call looks like:
 
 <img src="../../.gitbook/assets/file.excalidraw.svg" alt="" class="gitbook-drawing">
 
-Each adapters has it's own realization of swap (depends on DEX interfaces) but all of them implement the same interface for factory.
+Each adapter has its own implementation of swap (depending on DEX interfaces), but all of them implement the same interface for the factory.
 
-To swap tokens through factory we should call method `swap()` of Exchange contract:
+To swap tokens through the factory, we should call the `swap()` method of the Exchange contract:
 
 ```solidity
 function swap(
@@ -30,23 +30,23 @@ Parameters:
     4. `HeliSwap`
 
     Choose the one which DEX you want to use for swap.
-* `path`special way encoded swap route. Could be different depending on particular provider. Value can be retrieved from API.
-* `amountFrom` and `amountTo`. Amounts of tokens to swap in coins. Each token has different amount of decimals, for example if you want to swap 1 GRELF to your account, which has 8 decimals - you need to provide `amountFrom=100000000`.
-* `deadline` - this is "rudiment" of porting DEXes from ethereum network, because on ethereum transactions can wait large amount of time before execution (with different gas strategy). On Hedera most of all transactions processed in 4 seconds. Value of this field should be 10 digits timestamp. Just make sure this timestamp > current date. For example on Javascript you can use this snippet to calculate `deadline`:
+* `path` - specially encoded swap route. Can be different depending on the particular provider. The value can be retrieved from the API.
+* `amountFrom` and `amountTo` - amounts of tokens to swap in smallest units. Each token has a different number of decimals. For example, if you want to swap 1 GRELF to your account and GRELF has 8 decimals, you need to provide `amountFrom=100000000`.
+* `deadline` - this is a remnant from porting DEXes from the Ethereum network, because on Ethereum transactions can wait a long time before execution (depending on gas strategy). On Hedera, most transactions are processed within 4 seconds. The value of this field should be a 10-digit timestamp. Just make sure this timestamp > current time. For example, in JavaScript you can use this snippet to calculate `deadline`:
 
 ```javascript
 const deadline = Math.floor(Date.now() / 1000) + 1000;
 ```
 
-* `isTokenFromHBAR`. True if you swapping HBAR to something, otherwise false.
-* `feeOnTransfer`. This parameter regulate which token to apply slippage. If you want to apply slippage to tokenTo (it means you swap exact amount of `tokenFrom` to variable amount of `tokenTo`) - you need to pass `false`, otherwise (it means you want to receive exact amount of `tokenTo` using variable amount of `tokenFrom` - pass `true`. If you want more explanation about AMM basics and slippage - proceed by this link: [https://academy.binance.com/en/articles/what-is-an-automated-market-maker-amm](https://academy.binance.com/en/articles/what-is-an-automated-market-maker-amm)
+* `isTokenFromHBAR` - true if you are swapping HBAR to something, otherwise false.
+* `feeOnTransfer` - this parameter determines which token to apply slippage to. If you want to apply slippage to tokenTo (meaning you swap an exact amount of `tokenFrom` for a variable amount of `tokenTo`), you need to pass `false`. Otherwise (meaning you want to receive an exact amount of `tokenTo` using a variable amount of `tokenFrom`), pass `true`. For more explanation about AMM basics and slippage, see: [https://academy.binance.com/en/articles/what-is-an-automated-market-maker-amm](https://academy.binance.com/en/articles/what-is-an-automated-market-maker-amm)
 
 
 
-Also there is one more useful readonly function on Exchange smart-contract:
+There is also one more useful read-only function on the Exchange smart contract:
 
 ```solidity
 function adapterFee(string calldata aggregatorId) external view returns (uint8 fee);
 ```
 
-This function returns current EtaSwap fee for particular aggregator. Returned value dimension - is promille. For example if function return 1 - it means EtaSwap fee is 0.1%.
+This function returns the current EtaSwap fee for a particular aggregator. The returned value is in per mille (promille). For example, if the function returns 1, it means the EtaSwap fee is 0.1%.
